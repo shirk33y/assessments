@@ -77,7 +77,7 @@ export function QuestionList({ questions, onAddQuestion, ...callbacks }: Questio
         <button
           type="button"
           onClick={onAddQuestion}
-          className="inline-flex items-center justify-center rounded-md border border-dashed border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 transition hover:border-slate-400 hover:text-slate-700"
+          className="flex w-full items-center justify-center rounded-lg border-2 border-dashed border-blue-200 bg-blue-50 px-4 py-4 text-sm font-semibold text-blue-700 transition hover:border-blue-300 hover:bg-blue-100"
         >
           Add question
         </button>

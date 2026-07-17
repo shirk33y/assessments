@@ -2,7 +2,6 @@ import { Link, useParams } from 'react-router-dom'
 import { LoadingScreen } from '../../../components/LoadingScreen'
 import { TemplateMetaSection } from './components/TemplateMetaSection'
 import { QuestionList } from './components/QuestionList'
-import { TemplatePreviewCard } from './components/TemplatePreviewCard'
 import { useTemplateEditorState } from './useTemplateEditorState'
 
 export function CreateAssessmentPage() {
@@ -44,60 +43,56 @@ export function CreateAssessmentPage() {
         </p>
       </header>
 
-      <section className="grid gap-4 lg:grid-cols-[2fr,1fr]">
-        <div className="space-y-6">
-          <TemplateMetaSection
-            templateName={editor.templateName}
-            templateDescription={editor.templateDescription}
-            onNameChange={(value: string) => {
-              editor.setTemplateName(value)
-              editor.clearErrors('templateName')
-            }}
-            onDescriptionChange={editor.setTemplateDescription}
-            fieldClass={fieldClass}
-            formErrors={editor.formErrors}
-            registerField={editor.registerField}
-          />
+      <section className="space-y-6">
+        <TemplateMetaSection
+          templateName={editor.templateName}
+          templateDescription={editor.templateDescription}
+          onNameChange={(value: string) => {
+            editor.setTemplateName(value)
+            editor.clearErrors('templateName')
+          }}
+          onDescriptionChange={editor.setTemplateDescription}
+          fieldClass={fieldClass}
+          formErrors={editor.formErrors}
+          registerField={editor.registerField}
+        />
 
-          <QuestionList
-            questions={editor.questions}
-            onAddQuestion={editor.addQuestion}
-            onRemoveQuestion={editor.removeQuestion}
-            onUpdateQuestion={editor.updateQuestion}
-            onAddChoice={editor.addChoice}
-            onUpdateChoice={editor.updateChoice}
-            onRemoveChoice={editor.removeChoice}
-            onAddScaleLabel={editor.addScaleLabel}
-            onUpdateScaleLabel={editor.updateScaleLabel}
-            onRemoveScaleLabel={editor.removeScaleLabel}
-            fieldClass={fieldClass}
-            formErrors={editor.formErrors}
-            registerField={editor.registerField}
-          />
+        <QuestionList
+          questions={editor.questions}
+          onAddQuestion={editor.addQuestion}
+          onRemoveQuestion={editor.removeQuestion}
+          onUpdateQuestion={editor.updateQuestion}
+          onAddChoice={editor.addChoice}
+          onUpdateChoice={editor.updateChoice}
+          onRemoveChoice={editor.removeChoice}
+          onAddScaleLabel={editor.addScaleLabel}
+          onUpdateScaleLabel={editor.updateScaleLabel}
+          onRemoveScaleLabel={editor.removeScaleLabel}
+          fieldClass={fieldClass}
+          formErrors={editor.formErrors}
+          registerField={editor.registerField}
+        />
 
-          {editor.submitError ? (
-            <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-              {editor.submitError}
-            </div>
-          ) : null}
-
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => {
-                void editor.handleSubmit()
-              }}
-              disabled={editor.isSubmitting}
-              className="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
-            >
-              {editor.isSubmitting ? 'Saving…' : 'Save template'}
-            </button>
-            <Link to="/assessments" className="text-sm font-medium text-slate-500 hover:text-slate-700">
-              Cancel
-            </Link>
+        {editor.submitError ? (
+          <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+            {editor.submitError}
           </div>
-        </div>
+        ) : null}
 
-        <TemplatePreviewCard preview={editor.templatePreview} />
+        <div className="flex items-center justify-end gap-3">
+          <Link to="/assessments" className="text-sm font-medium text-slate-500 hover:text-slate-700">
+            Cancel
+          </Link>
+          <button
+            onClick={() => {
+              void editor.handleSubmit()
+            }}
+            disabled={editor.isSubmitting}
+            className="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          >
+            {editor.isSubmitting ? 'Saving…' : 'Save template'}
+          </button>
+        </div>
       </section>
     </div>
   )

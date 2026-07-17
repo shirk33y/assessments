@@ -53,6 +53,7 @@ export function useTemplateEditorState(templateId: string | undefined): EditorSt
   const [initializing, setInitializing] = useState<boolean>(Boolean(templateId))
   const [isSubmitting, setIsSubmitting] = useState(false)
   const fieldRefs = useRef<Record<string, HTMLElement | null>>({})
+  const shouldScrollToError = useRef(false)
 
   const clearErrors = (...keys: string[]) => {
     setFormErrors((prev) => {
@@ -258,8 +259,18 @@ export function useTemplateEditorState(templateId: string | undefined): EditorSt
   }
 
   useEffect(() => {
-    if (Object.keys(formErrors).length === 0) return
-    scrollToError(Object.keys(formErrors)[0])
+    const errorKeys = Object.keys(formErrors)
+    if (errorKeys.length === 0) {
+      shouldScrollToError.current = false
+      return
+    }
+
+    if (!shouldScrollToError.current) {
+      return
+    }
+
+    scrollToError(errorKeys[0])
+    shouldScrollToError.current = false
   }, [formErrors])
 
   useEffect(() => {
@@ -454,6 +465,7 @@ export function useTemplateEditorState(templateId: string | undefined): EditorSt
   const handleSubmit = async () => {
     setSubmitError(null)
     setIsSubmitting(true)
+    shouldScrollToError.current = true
     try {
       const errors = validate()
       if (Object.keys(errors).length > 0) return
@@ -473,6 +485,7 @@ export function useTemplateEditorState(templateId: string | undefined): EditorSt
       setSubmitError(message)
     } finally {
       setIsSubmitting(false)
+      shouldScrollToError.current = false
     }
   }
 

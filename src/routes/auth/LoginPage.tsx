@@ -1,21 +1,19 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useAuth } from '../../contexts/AuthContext'
+import { useAuthSelector } from '../../contexts/AuthContext'
 import { LoadingScreen } from '../../components/LoadingScreen'
 
 type AuthMode = 'sign-in' | 'sign-up'
 
 export function LoginPage() {
-  const {
-    session,
-    loading,
-    error,
-    signInWithGoogle,
-    signInWithPassword,
-    signUpWithPassword,
-    resetPassword,
-    clearError,
-  } = useAuth()
+  const session = useAuthSelector((state) => state.session)
+  const loading = useAuthSelector((state) => state.loading)
+  const error = useAuthSelector((state) => state.error)
+  const signInWithGoogle = useAuthSelector((state) => state.signInWithGoogle)
+  const signInWithPassword = useAuthSelector((state) => state.signInWithPassword)
+  const signUpWithPassword = useAuthSelector((state) => state.signUpWithPassword)
+  const resetPassword = useAuthSelector((state) => state.resetPassword)
+  const clearError = useAuthSelector((state) => state.clearError)
   const navigate = useNavigate()
   const location = useLocation()
   const redirectPath = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname ?? '/'

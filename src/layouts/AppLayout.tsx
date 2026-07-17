@@ -9,12 +9,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { useAuth } from '../contexts/AuthContext'
+import { useAuthSelector } from '../contexts/AuthContext'
 
 const NAV_LINKS = [{ to: '/', label: 'Assessments', end: true }]
 
 export function AppLayout() {
-  const { session, signOut } = useAuth()
+  const session = useAuthSelector((state) => state.session)
+  const signOut = useAuthSelector((state) => state.signOut)
   const navigate = useNavigate()
 
   const userEmail = session?.user?.email ?? ''
