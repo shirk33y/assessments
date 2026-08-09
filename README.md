@@ -1,3 +1,5 @@
+<!-- project-index-summary: The system is designed to enable periodic employee performance reviews within the organization. It supports the development of competencies,. -->
+
 # Employee Performance Review System
 
 ## Objective
